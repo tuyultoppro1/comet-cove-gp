@@ -1,0 +1,87 @@
+/* Comet Cove GP page shell: letterboxed 16:9 stage, touch controls on coarse pointers. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: #0b1626 radial-gradient(1200px 700px at 50% 30%, #17365e 0%, #0b1626 70%);
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+#stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  background: #57a64b;
+}
+
+#touch-controls {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.touch-cluster {
+  position: absolute;
+  bottom: 18px;
+  display: flex;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.left-cluster {
+  left: 18px;
+}
+
+.right-cluster {
+  right: 18px;
+}
+
+.touch-cluster button {
+  pointer-events: auto;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  background: rgba(18, 26, 38, 0.55);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.touch-cluster button:active {
+  background: rgba(255, 207, 63, 0.75);
+  color: #17202b;
+}
+
+@media (pointer: coarse) {
+  #touch-controls {
+    display: block;
+  }
+
+  .touch-cluster button {
+    width: 64px;
+    height: 64px;
+    font-size: 15px;
+  }
+}

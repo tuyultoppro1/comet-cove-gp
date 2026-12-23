@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Comet Cove GP — Kart Racing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Comet Cove GP kart racing game"></canvas>
+  <div id="touch-controls" aria-hidden="true">
+    <div class="touch-cluster left-cluster">
+      <button type="button" data-touch="left" aria-label="Steer left">◀</button>
+      <button type="button" data-touch="right" aria-label="Steer right">▶</button>
+    </div>
+    <div class="touch-cluster right-cluster">
+      <button type="button" data-touch="drift" aria-label="Drift">DRIFT</button>
+      <button type="button" data-touch="item" aria-label="Use item">ITEM</button>
+      <button type="button" data-touch="brake" aria-label="Brake">▼</button>
+      <button type="button" data-touch="gas" aria-label="Accelerate">▲</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
